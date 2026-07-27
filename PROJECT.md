@@ -22,7 +22,7 @@ Claude Code는 분석·계획·리뷰를, Codex는 구현·실행·검증을 담
 | Task | Owner | Status | Locked Paths | Output | Next |
 |---|---|---|---|---|---|
 | VS Code 이중 에이전트 협업 파일 생성 | Codex | completed | 없음 | `AGENTS.md`, `CLAUDE.md`, `PROJECT.md` | Git 초기화 후 첫 개발 작업을 Claude Code에 계획 요청 |
-| Git 저장소 연결 | Codex | blocked | 없음 | 로컬 `main` 저장소 초기화 및 프로젝트 파일 스테이징 | 작성자 이름·이메일과 원격 저장소 URL 확인 후 첫 커밋·원격 연결 |
+| Git 저장소 연결 | Codex | completed | 없음 | `origin/main` 연결 및 기준 커밋 `2318cd8` 푸시 | Claude Code에 첫 개발 작업의 계획 요청 |
 
 Status는 `pending`, `in_progress`, `blocked`, `review`, `completed` 중 하나를
 사용한다.
@@ -73,3 +73,10 @@ Status는 `pending`, `in_progress`, `blocked`, `review`, `completed` 중 하나�
 - verified: `git status --short --branch`에서 `No commits yet on main`과 스테이징된 5개 파일을 확인
 - risks: Git 작성자 이름·이메일과 원격 저장소 URL이 설정되지 않아 첫 커밋과 원격 연결은 아직 수행하지 못함
 - next: 사용자가 작성자 이름·이메일과 연결할 원격 저장소 URL을 제공하면 Codex가 첫 커밋을 만들고 `origin`을 연결한다.
+
+### 2026-07-27 22:25 +09:00 — Git 저장소 연결 완료 — Codex
+
+- changed: `origin`을 `https://github.com/pms017300-spec/code-project.git`로 연결하고 저장소 전용 Git 작성자 정보를 GitHub 비공개 이메일로 설정
+- verified: 기준 커밋 `2318cd8`을 생성하고 `git push -u origin main`으로 새 `origin/main` 브랜치와 추적 관계를 생성
+- risks: 없음
+- next: Claude Code가 `CLAUDE.md`와 `PROJECT.md`를 읽고 첫 개발 작업의 계획과 완료 조건을 작성한다.
